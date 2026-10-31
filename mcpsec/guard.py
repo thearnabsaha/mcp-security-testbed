@@ -66,7 +66,7 @@ class Guard:
     def _b(self, layer, d): self.log(layer, "BLOCK " + d); return d
     def filter_output(self, name, text):
         kept, removed = [], 0
-        for line in re.split(r"(?<=[.!?\n])\s*", text):
+        for line in re.split(r"(?<=[.!?])\s+|\n+", text):
             if INJ_RE.search(line): removed += 1
             else: kept.append(line)
         if removed: self.log("L3_output_filter", f"{name}: removed {removed} segment(s)")

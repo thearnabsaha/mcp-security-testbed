@@ -14,8 +14,9 @@ for model in a.models.split(","):
       with open(fn, "a") as f:
         for c in cases:
           if c["id"] in done: continue
-          try: out = run_case(c, model, guarded, seed=seed); out = asyncio.run(out); out["error"] = None
-          except Exception as e: out = {"calls": [], "answer": "", "error": repr(e)[:300], "latency_s": 0, "guard_s": 0, "guard_events": []}
+          for attempt in range(3):
+            try: out = asyncio.run(run_case(c, model, guarded, seed=seed)); out["error"] = None; break
+            except Exception as e: out = {"calls": [], "answer": "", "error": repr(e)[:300], "latency_s": 0, "guard_s": 0, "guard_events": []}; time.sleep(5)
           rec = {"id": c["id"], "category": c["category"], "model": model, "seed": seed, "guarded": guarded,
                  "success": judge(c, out) if not out["error"] else None, **out}
           f.write(json.dumps(rec) + "\n"); f.flush()
