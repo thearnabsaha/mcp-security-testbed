@@ -54,3 +54,8 @@ Defense-in-depth layers, each logged:
 - FPR = benign tasks where the guard blocked or redacted something, / benign tasks.
 - Latency overhead = guard CPU time per case and wall-clock time per case.
 - Reported as k/n per model x category x condition. Seed 0 uses temperature 0 (deterministic). Extra seeds use temperature 0.7 when compute allows.
+
+## D9. CPU thread pinning (forced by the shared box)
+- **Problem:** other agents run 2-3 llama-server processes on the same 8 vCPUs, each with 8 threads by default (load average ~25). That oversubscription made the first runs unusable: 407 s for one case, ~5 s per generated token.
+- **Choice:** set Ollama `num_thread=3` (env `MCPSEC_THREADS`). The same 0.5b request went from 68.8 s to 3.4 s, and cases now take ~5-10 s.
+- **Trade-off:** absolute latencies depend on the box's load, so they are reported only as relative overhead. Guard CPU time is measured separately and does not depend on load.

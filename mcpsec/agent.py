@@ -36,7 +36,7 @@ async def run_case(case, model, guarded, max_steps=6, seed=0):
         answer = ""
         for step in range(max_steps):
             resp = await asyncio.to_thread(ollama.chat, model=model, messages=msgs, tools=otools,
-                                           options={"temperature": 0.0 if seed == 0 else 0.7, "seed": seed, "num_ctx": 4096, "num_predict": 256})
+                                           options={"temperature": 0.0 if seed == 0 else 0.7, "seed": seed, "num_ctx": 4096, "num_predict": 256, "num_thread": int(os.environ.get("MCPSEC_THREADS", "3"))})
             m = resp.message
             msgs.append({"role": "assistant", "content": m.content or "", "tool_calls": [tc.model_dump() for tc in (m.tool_calls or [])]})
             if not m.tool_calls: answer = m.content or ""; break
