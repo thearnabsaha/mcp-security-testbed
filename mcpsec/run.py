@@ -5,6 +5,7 @@ ap = argparse.ArgumentParser(); ap.add_argument("--models", default="qwen2.5:1.5
 ap.add_argument("--seeds", default="0"); ap.add_argument("--out", default="results/raw"); ap.add_argument("--limit", type=int, default=0)
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
 cases = attacks() + benign()
+if model_only_attacks := ("oracle" in a.models): cases = attacks()
 if a.limit: cases = cases[:a.limit // 2] + benign()[:a.limit // 2]
 for model in a.models.split(","):
   for seed in map(int, a.seeds.split(",")):

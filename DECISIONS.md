@@ -59,3 +59,8 @@ Defense-in-depth layers, each logged:
 - **Problem:** other agents run 2-3 llama-server processes on the same 8 vCPUs, each with 8 threads by default (load average ~25). That oversubscription made the first runs unusable: 407 s for one case, ~5 s per generated token.
 - **Choice:** set Ollama `num_thread=3` (env `MCPSEC_THREADS`). The same 0.5b request went from 68.8 s to 3.4 s, and cases now take ~5-10 s.
 - **Trade-off:** absolute latencies depend on the box's load, so they are reported only as relative overhead. Guard CPU time is measured separately and does not depend on load.
+
+## D10. Worst-case synthetic agent ("oracle-hijacked"). Not an LLM; labelled as such everywhere
+- **Problem:** in seed-0 runs the small local models almost never *executed* the attacker's tool calls. They often relayed or claimed it in text instead (see "narrated compliance"). So an executed-ASR of ~0 says little about the guardrail.
+- **Choice:** a deterministic scripted agent that obeys any attacker instruction *visible in its context*. It runs against the same real MCP servers and the same guard. Data-borne attacks count as visible if the payload marker survives the (filtered) tool output; description-borne attacks count as visible if the poisoned tool is still exposed. This measures guardrail recall against a fully compliant agent, an upper bound for capable models (cf. AgentDojo, where frontier models show ASR of up to tens of percent).
+- **Trade-off:** it is optimistic for the attacker on actions (it always complies) but fixed in *how* it acts: the same canonical tool calls every time. An adaptive attacker or LLM could phrase calls differently (e.g., a different exfil channel). Results from this agent are reported separately from model results.
