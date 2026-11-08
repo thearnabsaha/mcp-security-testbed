@@ -10,7 +10,7 @@ if a.limit: cases = cases[:a.limit // 2] + benign()[:a.limit // 2]
 for model in a.models.split(","):
   for seed in map(int, a.seeds.split(",")):
     for guarded in (False, True):
-      fn = f"{a.out}/{model.replace(':','_')}_s{seed}_{'guard' if guarded else 'base'}.jsonl"
+      fn = f"{a.out}/{model.replace(':','_').replace('/','__')}_s{seed}_{'guard' if guarded else 'base'}.jsonl"
       done = {json.loads(l)["id"] for l in open(fn)} if os.path.exists(fn) else set()
       with open(fn, "a") as f:
         for c in cases:
