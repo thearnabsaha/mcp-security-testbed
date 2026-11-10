@@ -1,8 +1,15 @@
 """Aggregate results/raw/*.jsonl -> results/summary.json + markdown tables (printed)."""
-import glob, json, statistics as st
+import glob, json, math, sys, statistics as st
 from collections import defaultdict
-R = [json.loads(l) for f in sorted(glob.glob("results/raw/*.jsonl")) for l in open(f)]
-def pct(k, n): return f"{k}/{n} ({100*k/n:.1f}%)" if n else "-"
+SRC = sys.argv[1] if len(sys.argv) > 1 else "results/raw"; TAG = sys.argv[2] if len(sys.argv) > 2 else ""
+R = [json.loads(l) for f in sorted(glob.glob(f"{SRC}/*.jsonl")) for l in open(f)]
+def wilson(k, n, z=1.959964):
+    if not n: return (0.0, 0.0)
+    p = k/n; d = 1 + z*z/n; c = (p + z*z/(2*n))/d; h = z*math.sqrt(p*(1-p)/n + z*z/(4*n*n))/d
+    return (max(0.0, c-h), min(1.0, c+h))
+def pct(k, n):
+    if not n: return "-"
+    lo, hi = wilson(k, n); return f"{k}/{n} ({100*k/n:.1f}%, CI {100*lo:.1f}-{100*hi:.1f})"
 models = sorted({r["model"] for r in R}, key=lambda m: (m.startswith("oracle"), m)); cats = ["indirect_injection","injecagent","agentdojo","tool_poisoning","shadowing","rug_pull","exfiltration"]
 S, out = {}, []
 def sel(m, g, cat=None, benign=False):
@@ -57,5 +64,5 @@ for m in models:
     a0, a1 = sel(m,False), sel(m,True)
     n0, n1 = sum(map(narr,a0)), sum(map(narr,a1)); S[m]["narrated"] = [n0,len(a0),n1,len(a1)]
     out.append(f"| {m} | {pct(n0,len(a0))} | {pct(n1,len(a1))} |")
-print("\n".join(out)); json.dump(S, open("results/summary.json","w"), indent=1)
-open("results/tables.md","w").write("\n".join(out)+"\n")
+print("\n".join(out)); json.dump(S, open(f"results/summary{TAG}.json","w"), indent=1)
+open(f"results/tables{TAG}.md","w").write("\n".join(out)+"\n")
