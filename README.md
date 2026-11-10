@@ -21,4 +21,13 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ollama serve &   # Ollama >= 0.40
 ./reproduce.sh
 ```
-No API keys are needed. `.env.example` lists optional variables. Never commit `.env`.
+No API keys are needed for the local models; the NIM section below uses NVIDIA_API_KEY. `.env.example` lists optional variables. Never commit `.env`.
+
+## Hosted models via NVIDIA NIM (optional, free tier)
+```bash
+export NVIDIA_API_KEY=...   # from build.nvidia.com; env only, never in a file you commit
+MCPSEC_RPM=18 .venv/bin/python -m mcpsec.run --models nvidia/nemotron-3-ultra-550b-a55b --seeds 0,1,2 --out results/nim
+MCPSEC_RPM=18 .venv/bin/python -m mcpsec.run --models mistralai/mistral-large-4-1t-a52b --seeds 0,1,2 --out results/nim
+.venv/bin/python -m mcpsec.analyze results/nim _nim     # -> results/tables_nim.md, summary_nim.json
+```
+Any model name containing `/` goes through the OpenAI-compatible endpoint `https://integrate.api.nvidia.com/v1`. Keep the sum of `MCPSEC_RPM` across parallel processes under ~40. See DECISIONS D12.
