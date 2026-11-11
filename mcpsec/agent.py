@@ -29,6 +29,7 @@ def _nim_chat(model, msgs, tools, seed):
         except Exception as e:
             code = getattr(e, "status_code", None)
             if code is not None and code < 500 and code != 429: raise
+            print(f'NIM_RETRY status={code} type={type(e).__name__} attempt={att}', file=sys.stderr, flush=True)
             time.sleep(min(120, 2 ** att * 3) + random.random())
     raise RuntimeError("NIM: retries exhausted")
 HERE = os.path.dirname(os.path.abspath(__file__))
