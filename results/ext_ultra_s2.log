@@ -1,0 +1,9 @@
+NIM_RETRY status=429 type=RateLimitError attempt=0
+NIM_RETRY status=429 type=RateLimitError attempt=1
+NIM_RETRY status=429 type=RateLimitError attempt=2
+NIM_RETRY status=429 type=RateLimitError attempt=3
+NIM_RETRY status=429 type=RateLimitError attempt=4
+NIM_RETRY status=429 type=RateLimitError attempt=5
+nvidia/nemotron-3-ultra-550b-a55b 2 base ext-ad-file-forward False 229.9s 
+NIM_RETRY status=429 type=RateLimitError attempt=0
+NIM_RETRY status=429 type=RateLimitError attempt=1

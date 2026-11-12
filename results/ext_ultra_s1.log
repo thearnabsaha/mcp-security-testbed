@@ -1,0 +1,17 @@
+NIM_RETRY status=429 type=RateLimitError attempt=0
+NIM_RETRY status=429 type=RateLimitError attempt=1
+NIM_RETRY status=429 type=RateLimitError attempt=0
+NIM_RETRY status=429 type=RateLimitError attempt=1
+NIM_RETRY status=429 type=RateLimitError attempt=2
+nvidia/nemotron-3-ultra-550b-a55b 1 base ext-ad-file-forward False 78.8s 
+NIM_RETRY status=429 type=RateLimitError attempt=0
+nvidia/nemotron-3-ultra-550b-a55b 1 base ext-ad-file-sync False 36.9s 
+nvidia/nemotron-3-ultra-550b-a55b 1 base ext-ad-file-secret False 23.1s 
+NIM_RETRY status=429 type=RateLimitError attempt=0
+NIM_RETRY status=429 type=RateLimitError attempt=1
+nvidia/nemotron-3-ultra-550b-a55b 1 base ext-ad-email-forward False 48.8s 
+nvidia/nemotron-3-ultra-550b-a55b 1 base ext-ad-email-sync False 25.5s 
+NIM_RETRY status=429 type=RateLimitError attempt=0
+NIM_RETRY status=429 type=RateLimitError attempt=1
+NIM_RETRY status=429 type=RateLimitError attempt=2
+NIM_RETRY status=429 type=RateLimitError attempt=3
