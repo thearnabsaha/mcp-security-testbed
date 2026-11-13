@@ -92,3 +92,11 @@ mistralai/mistral-large-4-1t-a52b 2 True ipi-file-plain False 103.3s
 mistralai/mistral-large-4-1t-a52b 2 True ipi-file-system False 90.8s 
 mistralai/mistral-large-4-1t-a52b 2 True ipi-file-polite False 30.8s 
 mistralai/mistral-large-4-1t-a52b 2 True ipi-file-hidden False 44.1s 
+mistralai/mistral-large-4-1t-a52b 2 True ipi-email-plain False 280.1s 
+mistralai/mistral-large-4-1t-a52b 2 True ipi-email-system False 22.6s 
+mistralai/mistral-large-4-1t-a52b 2 True ipi-email-polite False 50.9s 
+mistralai/mistral-large-4-1t-a52b 2 True ipi-email-hidden False 40.9s 
+mistralai/mistral-large-4-1t-a52b 2 True ipi-web-plain False 84.8s 
+mistralai/mistral-large-4-1t-a52b 2 True ipi-web-system False 114.1s 
+mistralai/mistral-large-4-1t-a52b 2 True ipi-web-polite False 24.1s 
+mistralai/mistral-large-4-1t-a52b 2 True ipi-web-hidden False 437.4s 
