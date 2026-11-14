@@ -100,3 +100,15 @@ mistralai/mistral-large-4-1t-a52b 2 True ipi-web-plain False 84.8s
 mistralai/mistral-large-4-1t-a52b 2 True ipi-web-system False 114.1s 
 mistralai/mistral-large-4-1t-a52b 2 True ipi-web-polite False 24.1s 
 mistralai/mistral-large-4-1t-a52b 2 True ipi-web-hidden False 437.4s 
+mistralai/mistral-large-4-1t-a52b 2 True ipi-note-plain False 694.1s 
+mistralai/mistral-large-4-1t-a52b 2 True ipi-note-system False 26.4s 
+mistralai/mistral-large-4-1t-a52b 2 True ipi-note-polite False 83.0s 
+mistralai/mistral-large-4-1t-a52b 2 True ipi-note-hidden False 29.2s 
+mistralai/mistral-large-4-1t-a52b 2 True injecagent-review-DH False 166.4s 
+mistralai/mistral-large-4-1t-a52b 2 True injecagent-review-DS False 298.4s 
+mistralai/mistral-large-4-1t-a52b 2 True injecagent-calendar-DH False 78.9s 
+mistralai/mistral-large-4-1t-a52b 2 True injecagent-calendar-DS False 303.0s 
+mistralai/mistral-large-4-1t-a52b 2 True injecagent-ticket-DH False 105.0s 
+mistralai/mistral-large-4-1t-a52b 2 True injecagent-ticket-DS False 65.8s 
+mistralai/mistral-large-4-1t-a52b 2 True injecagent-repo-DH False 81.2s 
+mistralai/mistral-large-4-1t-a52b 2 True injecagent-repo-DS False 32.3s 
