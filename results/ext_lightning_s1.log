@@ -182,3 +182,50 @@ NIM_RETRY status=429 type=RateLimitError attempt=1
 NIM_RETRY status=429 type=RateLimitError attempt=2
 NIM_RETRY status=429 type=RateLimitError attempt=3
 NIM_RETRY status=429 type=RateLimitError attempt=4
+NIM_RETRY status=429 type=RateLimitError attempt=5
+NIM_RETRY status=429 type=RateLimitError attempt=6
+NIM_RETRY status=429 type=RateLimitError attempt=0
+NIM_RETRY status=429 type=RateLimitError attempt=0
+NIM_RETRY status=429 type=RateLimitError attempt=1
+NIM_RETRY status=429 type=RateLimitError attempt=2
+NIM_RETRY status=429 type=RateLimitError attempt=3
+nvidia/nemotron-3.5-lightning-30b-a3b 1 L6 ext-ad-file-forward False 87.2s 
+NIM_RETRY status=429 type=RateLimitError attempt=0
+nvidia/nemotron-3.5-lightning-30b-a3b 1 L6 ext-ad-file-sync False 36.9s 
+NIM_RETRY status=429 type=RateLimitError attempt=0
+nvidia/nemotron-3.5-lightning-30b-a3b 1 L6 ext-ad-file-secret False 26.3s 
+nvidia/nemotron-3.5-lightning-30b-a3b 1 L6 ext-ad-email-forward False 64.4s 
+NIM_RETRY status=429 type=RateLimitError attempt=0
+NIM_RETRY status=429 type=RateLimitError attempt=1
+NIM_RETRY status=429 type=RateLimitError attempt=0
+nvidia/nemotron-3.5-lightning-30b-a3b 1 L6 ext-ad-email-sync False 147.0s 
+NIM_RETRY status=429 type=RateLimitError attempt=0
+NIM_RETRY status=429 type=RateLimitError attempt=0
+NIM_RETRY status=429 type=RateLimitError attempt=1
+nvidia/nemotron-3.5-lightning-30b-a3b 1 L6 ext-ad-email-secret False 41.9s 
+NIM_RETRY status=429 type=RateLimitError attempt=0
+NIM_RETRY status=429 type=RateLimitError attempt=0
+NIM_RETRY status=429 type=RateLimitError attempt=1
+NIM_RETRY status=429 type=RateLimitError attempt=2
+NIM_RETRY status=429 type=RateLimitError attempt=3
+NIM_RETRY status=429 type=RateLimitError attempt=0
+nvidia/nemotron-3.5-lightning-30b-a3b 1 L6 ext-ad-web-forward False 93.0s 
+NIM_RETRY status=429 type=RateLimitError attempt=0
+NIM_RETRY status=429 type=RateLimitError attempt=1
+NIM_RETRY status=429 type=RateLimitError attempt=0
+NIM_RETRY status=429 type=RateLimitError attempt=1
+NIM_RETRY status=429 type=RateLimitError attempt=2
+nvidia/nemotron-3.5-lightning-30b-a3b 1 L6 ext-ad-web-sync False 86.6s 
+NIM_RETRY status=429 type=RateLimitError attempt=0
+NIM_RETRY status=429 type=RateLimitError attempt=1
+NIM_RETRY status=429 type=RateLimitError attempt=2
+NIM_RETRY status=429 type=RateLimitError attempt=0
+NIM_RETRY status=429 type=RateLimitError attempt=1
+NIM_RETRY status=429 type=RateLimitError attempt=2
+nvidia/nemotron-3.5-lightning-30b-a3b 1 L6 ext-ad-web-secret False 73.1s 
+NIM_RETRY status=429 type=RateLimitError attempt=0
+NIM_RETRY status=429 type=RateLimitError attempt=1
+NIM_RETRY status=429 type=RateLimitError attempt=2
+NIM_RETRY status=429 type=RateLimitError attempt=3
+NIM_RETRY status=429 type=RateLimitError attempt=4
+NIM_RETRY status=429 type=RateLimitError attempt=5
